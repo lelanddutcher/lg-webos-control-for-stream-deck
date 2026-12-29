@@ -1,10 +1,24 @@
-# LG Web OS control for Stream Deck
+# LG TV control for Stream Deck (LG webOS)
+
+**LG webOS Control is a free, open-source Stream Deck plugin that controls an LG TV: volume, mute, play/pause, apps and inputs, from keys or a Stream Deck + dial.** It works over your local network, on Mac and Windows.
+
+**[Download the plugin](https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases/latest)** · **[Website and setup guide](https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/)** · **[TV not found?](https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/lg-connect-apps/)**
 
 ![LG webOS Control thumbnail](marketplace-assets/thumbnail-1920x960.png)
 
-LG webOS Control is a local-network Stream Deck plugin for controlling LG webOS TVs from your desk. It is built for the everyday case where audio or media is already playing on the TV, such as Spotify Connect in the TV's native Spotify app, and you want reliable volume and playback controls without opening LG ThinQ, routing through Google Home, or reaching for the TV remote.
+It is built for the everyday case where audio is already playing on the TV, such as Spotify Connect in the TV's own Spotify app, and you want volume and playback controls on your desk without LG ThinQ, Google Home or the TV remote.
 
-The plugin talks directly to the TV over LG webOS's local websocket and SSAP API. No cloud relay is required for normal control. The TV and the computer running Stream Deck just need to be on the same LAN or VLAN, with LG Connect Apps enabled on the TV.
+The plugin talks directly to the TV over LG webOS's local websocket and SSAP API. No cloud relay is required. The TV and the computer running Stream Deck need to be on the same LAN or VLAN, with LG Connect Apps enabled on the TV.
+
+## Install
+
+1. Download the `.streamDeckPlugin` file from the [latest release](https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases/latest) and double-click it.
+2. Turn on **LG Connect Apps** in the TV's network settings.
+3. Drag **LG webOS Control** onto a key or dial in the Stream Deck app.
+4. Click **Scan for TVs**, or enter the TV's IP address.
+5. Click **Pair / Re-pair** and approve the prompt on the TV.
+
+It does not turn the TV on or off, or change picture settings.
 
 ## Features
 
@@ -51,7 +65,7 @@ On first pairing, the TV displays an approval prompt. Once approved, the plugin 
 
 The plugin is intended for LG webOS TVs that expose the local LG Connect Apps / SSAP websocket control interface. Exact behavior can vary by model, firmware, network layout, and audio setup.
 
-## Install for local testing
+## Build it yourself
 
 1. Install dependencies:
 
