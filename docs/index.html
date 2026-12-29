@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Control an LG TV from a Stream Deck | Free Plugin</title>
+<meta name="description" content="Free, open-source Stream Deck plugin for LG webOS TVs. Put volume, mute, play/pause, apps and inputs on keys, or volume on a Stream Deck + dial.">
+<link rel="canonical" href="https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#a50034" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8c002c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LG webOS Control for Stream Deck">
+<meta property="og:title" content="Control an LG TV from a Stream Deck | Free Plugin">
+<meta property="og:description" content="Free, open-source Stream Deck plugin for LG webOS TVs. Put volume, mute, play/pause, apps and inputs on keys, or volume on a Stream Deck + dial.">
+<meta property="og:url" content="https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/">
+<meta property="og:image" content="https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A TV on a crimson wall with a Stream Deck in front of it">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "LG webOS Control for Stream Deck",
+ "description": "Free Stream Deck plugin that controls volume, mute, playback, apps and inputs on an LG webOS TV over the local network.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "macOS, Windows",
+ "softwareVersion": "0.3.1",
+ "url": "https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/",
+ "downloadUrl": "https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases/download/v0.3.1/com.leland.lg-webos-control-0.3.1.streamDeckPlugin",
+ "image": "https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/site/og.png",
+ "license": "https://opensource.org/licenses/MIT",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Leland Dutcher",
+  "url": "https://lelanddutcher.com"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does it work with the regular Stream Deck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The volume, mute, playback, app and input controls all work on normal keys. A Stream Deck + adds the dial and touch strip."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it turn the TV on or off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It has no power control. You still need the TV remote, HDMI-CEC or another plugin for that."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which LG TVs does it work with?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is tested on an LG OLED55CXPUA. It should work with other LG webOS TVs that allow LG Connect Apps, but behavior can vary by model and software version."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it go through the cloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your computer talks to the TV directly over your home network. The pairing key stays on your computer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does play/pause sometimes need a second press?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some TV apps don’t report whether they are playing, so the plugin keeps track itself. If you pause from your phone or the TV remote, the key can be one press behind. Separate Play and Pause keys always do what they say."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="wall"><div class="wrap top"><a class="brand" href="./">LG webOS Control for Stream Deck</a><a href="lg-connect-apps/">TV not found?</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck">GitHub</a></div></header>
+<main>
+<div class="wall clip"><div class="wrap hero">
+<div class="copy">
+<h1>Control your LG TV from a Stream Deck</h1>
+<p>Put volume, mute, playback, apps and inputs on your keys. With a Stream Deck +, turn a dial for volume. It’s free, and it talks to the TV over your own network.</p>
+<div class="actions"><a class="btn" href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases/download/v0.3.1/com.leland.lg-webos-control-0.3.1.streamDeckPlugin">Download the plugin</a><a class="btn alt" href="#setup">How to set it up</a></div>
+<p class="small">Mac and Windows. Stream Deck 6.9 or newer.</p>
+</div>
+<div class="scene">
+<div class="tv" id="volbox"><canvas id="tv" width="960" height="540" role="img" aria-label="A TV playing music"></canvas>
+<div class="vol"><b>Volume</b><span class="bar"><i id="fill"></i></span><span id="num">24</span></div></div>
+<div class="stand"></div>
+<div class="deck"><div class="keys"><button type="button" data-act="down" aria-label="Volume down"><img src="site/keys/volume-down.svg" alt="" width="144" height="144"></button><button type="button" data-act="up" aria-label="Volume up"><img src="site/keys/volume-up.svg" alt="" width="144" height="144"></button><button type="button" data-act="mute" aria-label="Mute or unmute"><img src="site/keys/mute-toggle.svg" alt="" width="144" height="144"></button><button type="button" data-act="play" aria-label="Play or pause"><img src="site/keys/media-play-pause.svg" alt="" width="144" height="144"></button><button type="button" data-act="set" aria-label="Set volume to 15"><img src="site/keys/volume-set.svg" alt="" width="144" height="144"></button><button type="button" data-act="rewind" aria-label="Rewind"><img src="site/keys/media-rewind.svg" alt="" width="144" height="144"></button><button type="button" data-act="launch" aria-label="Launch an app"><img src="site/keys/launch.svg" alt="" width="144" height="144"></button><button type="button" data-act="input" aria-label="Switch input"><img src="site/keys/input.svg" alt="" width="144" height="144"></button></div>
+<div class="strip"><button type="button" data-act="play" aria-label="Touch strip: play or pause"><span>LG TV <span id="snum">24</span></span><span class="bar"><i id="sfill"></i></span></button></div>
+<div class="dials"><div class="dial" id="dial" role="slider" tabindex="0" aria-label="Volume dial. Press Enter to mute." aria-valuemin="0" aria-valuemax="100" aria-valuenow="24"></div><div class="dial"></div><div class="dial"></div><div class="dial"></div></div></div>
+</div>
+</div></div>
+<div class="hint"><div class="wrap"><p id="hint" role="status">Try the keys, or drag the red-ringed dial.</p></div></div>
+<div class="wrap sheet">
+<section>
+<h2>What you can put on it</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Control</th><th scope="col">What it does on the TV</th></tr></thead><tbody>
+<tr><th scope="row">Volume keys</th><td>Up, down, or straight to a level you choose</td></tr>
+<tr><th scope="row">Mute keys</th><td>Mute, unmute, or one key that switches</td></tr>
+<tr><th scope="row">Playback keys</th><td>Play, pause, stop, rewind, fast-forward, or one play/pause key</td></tr>
+<tr><th scope="row">App key</th><td>Opens an app you pick from the list on your TV</td></tr>
+<tr><th scope="row">Input key</th><td>Switches to a console, PC or other HDMI input</td></tr>
+<tr><th scope="row">Stream Deck + dial</th><td>Turn for volume, press to mute, tap the touch strip to play or pause</td></tr>
+</tbody></table></div>
+<p>It doesn’t turn the TV on or off, or change picture settings.</p>
+</section>
+<section id="setup">
+<h2>Set it up</h2>
+<ol class="steps">
+<li><h3>Install the plugin</h3><p><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases/download/v0.3.1/com.leland.lg-webos-control-0.3.1.streamDeckPlugin">Download it</a> and double-click the file. The Stream Deck app asks you to confirm.</p></li>
+<li><h3>Let the TV accept connections</h3><p>Turn on LG Connect Apps in the TV’s network settings. <a href="lg-connect-apps/">Where to find it</a>. The TV and computer must be on the same network.</p></li>
+<li><h3>Add a control</h3><p>Drag <strong>LG webOS Control</strong> onto a key or a dial, then choose what it does.</p></li>
+<li><h3>Pair once</h3><p>Click <strong>Scan for TVs</strong>, or type the TV’s IP address. Then click <strong>Pair / Re-pair</strong> and accept the message on the TV.</p></li>
+</ol>
+</section>
+<section>
+<h2>Good for a TV that plays music while you work</h2>
+<p>This plugin was built for a desk where Spotify runs on the TV itself. You can turn it down or pause it without finding the remote or opening a phone app. It works the same way for an LG TV used as a computer monitor.</p>
+</section>
+<section><h2>Questions</h2><div class="faq">
+<details><summary>Does it work with the regular Stream Deck?</summary><p>Yes. The volume, mute, playback, app and input controls all work on normal keys. A Stream Deck + adds the dial and touch strip.</p></details>
+<details><summary>Can it turn the TV on or off?</summary><p>No. It has no power control. You still need the TV remote, HDMI-CEC or another plugin for that.</p></details>
+<details><summary>Which LG TVs does it work with?</summary><p>It is tested on an LG OLED55CXPUA. It should work with other LG webOS TVs that allow LG Connect Apps, but behavior can vary by model and software version.</p></details>
+<details><summary>Does it go through the cloud?</summary><p>No. Your computer talks to the TV directly over your home network. The pairing key stays on your computer.</p></details>
+<details><summary>Why does play/pause sometimes need a second press?</summary><p>Some TV apps don’t report whether they are playing, so the plugin keeps track itself. If you pause from your phone or the TV remote, the key can be one press behind. Separate Play and Pause keys always do what they say.</p></details>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Project"><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck">Source code</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases">All downloads</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/issues">Report a problem</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/blob/main/LICENSE">MIT License</a></nav>
+<p>Made by <a href="https://lelanddutcher.com">Leland Dutcher</a>. An independent project, not made or endorsed by LG Electronics or Elgato. LG, webOS and Stream Deck are trademarks of their owners. Key icons are based on Lucide.</p>
+</div></footer>
+<script src="site/demo.js" defer></script>
+</body>
+</html>

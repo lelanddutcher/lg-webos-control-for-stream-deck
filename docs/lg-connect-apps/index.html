@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>LG Connect Apps: Where It Is and How to Turn It On</title>
+<meta name="description" content="LG Connect Apps lets a phone, computer or Stream Deck control your LG TV. See where to turn it on, and what to try when a device can’t find the TV.">
+<link rel="canonical" href="https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/lg-connect-apps/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#a50034" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8c002c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LG webOS Control for Stream Deck">
+<meta property="og:title" content="LG Connect Apps: Where It Is and How to Turn It On">
+<meta property="og:description" content="LG Connect Apps lets a phone, computer or Stream Deck control your LG TV. See where to turn it on, and what to try when a device can’t find the TV.">
+<meta property="og:url" content="https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/lg-connect-apps/">
+<meta property="og:image" content="https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A TV on a crimson wall with a Stream Deck in front of it">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is LG Connect Apps safe to leave on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It lets devices on your home network ask to control the TV. A new device still has to be accepted on the TV’s screen. LG suggests turning it off when you stop using it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I remove devices I paired before?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LG’s own help says to choose Revoke Pairing in the LG Connect Apps settings. That disconnects every device, so you will need to pair the Stream Deck again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the plugin need the LG ThinQ app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It talks to the TV directly."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "LG webOS Control for Stream Deck",
+   "item": "https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "LG Connect Apps",
+   "item": "https://lelanddutcher.github.io/lg-webos-control-for-stream-deck/lg-connect-apps/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="wall"><div class="wrap top"><a class="brand" href="../">LG webOS Control for Stream Deck</a><a href="../lg-connect-apps/" aria-current="page">TV not found?</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck">GitHub</a></div></header>
+<main>
+<div class="wall"><div class="wrap page-head"><h1>LG Connect Apps: where it is and how to turn it on</h1><p>LG Connect Apps is the TV setting that lets a phone, computer or Stream Deck control your LG TV. If a device can’t find or pair with the TV, check this first.</p></div></div>
+<div class="wrap sheet">
+<section><h2>Turn it on</h2>
+<ol class="steps">
+<li><p>Press the settings button on the TV remote and open the full settings menu. It’s called <strong>All Settings</strong> or <strong>Advanced Settings</strong>.</p></li>
+<li><p>Open <strong>Network</strong>. On some models the network settings are under <strong>General</strong> or <strong>Connection</strong>.</p></li>
+<li><p>Set <strong>LG Connect Apps</strong> to <strong>On</strong>.</p></li>
+</ol>
+<p>The name and place change between webOS versions, and some TVs don’t show the setting. If you can’t find it, try pairing anyway. If the TV shows a message asking you to accept the device, it is already allowed.</p>
+<p class="small">Sources: LG’s help pages on <a href="https://www.lg.com/sa_en/support/product-support/troubleshoot/help-library/cs-CT52000036-20153471640986OLT/">LG Connect Apps</a> and <a href="https://www.lg.com/us/support/help-library/network-settings-menu-webos-1-0-CT10000018-1423509880447">webOS network settings</a>.</p></section>
+<section><h2>The Stream Deck still can’t find the TV</h2>
+<ol class="steps">
+<li><h3>Check that both are on the same network</h3><p>A guest Wi-Fi network or a separate VLAN keeps the computer from seeing the TV.</p></li>
+<li><h3>Type the address yourself</h3><p>Some routers block the search but allow the connection. Find the IP address in the TV’s network settings and enter it in the plugin under <strong>TV IP / host</strong>.</p></li>
+<li><h3>Watch the TV while you pair</h3><p>Click <strong>Pair / Re-pair</strong> with the TV on. The message to accept appears on the TV, not on the computer.</p></li>
+<li><h3>Leave the port on auto</h3><p>LG TVs use port <code>3001</code> or <code>3000</code>. If you run a firewall, allow both to the TV.</p></li>
+<li><h3>It worked, then stopped</h3><p>Routers can give the TV a new address. Scan again, or reserve a fixed address for the TV in your router.</p></li>
+</ol></section>
+<section><h2>Questions</h2><div class="faq">
+<details><summary>Is LG Connect Apps safe to leave on?</summary><p>It lets devices on your home network ask to control the TV. A new device still has to be accepted on the TV’s screen. LG suggests turning it off when you stop using it.</p></details>
+<details><summary>How do I remove devices I paired before?</summary><p>LG’s own help says to choose Revoke Pairing in the LG Connect Apps settings. That disconnects every device, so you will need to pair the Stream Deck again.</p></details>
+<details><summary>Does the plugin need the LG ThinQ app?</summary><p>No. It talks to the TV directly.</p></details>
+</div></section>
+<section><h2>What is this site?</h2><p>It’s the home of a <a href="../">free plugin that controls an LG TV from a Stream Deck</a>. LG didn’t write this page.</p></section>
+</div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Project"><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck">Source code</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/releases">All downloads</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/issues">Report a problem</a><a href="https://github.com/lelanddutcher/lg-webos-control-for-stream-deck/blob/main/LICENSE">MIT License</a></nav>
+<p>Made by <a href="https://lelanddutcher.com">Leland Dutcher</a>. An independent project, not made or endorsed by LG Electronics or Elgato. LG, webOS and Stream Deck are trademarks of their owners. Key icons are based on Lucide.</p>
+</div></footer>
+
+</body>
+</html>
